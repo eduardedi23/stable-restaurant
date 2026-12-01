@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stable | Platforma Completă de Management pentru Restaurante</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#18181b',
+                            900: '#111114',
+                            950: '#09090b',
+                        },
+                        crimson: {
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        },
+                        silver: {
+                            100: '#f4f4f5',
+                            200: '#e4e4e7',
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & glassmorphism utilities (Argintiu, Roșu & Negru) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+        .glass-panel {
+            background: rgba(17, 17, 20, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(228, 228, 231, 0.1);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.18) 0%, rgba(9, 9, 11, 0) 70%);
+        }
+        .silver-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 55%, #ef4444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. NAVIGAȚIE ==================== -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 glass-panel border-b border-zinc-800/80" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Stable -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-200 via-zinc-300 to-red-600 flex items-center justify-center shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="layers" class="w-6 h-6 text-zinc-950 stroke-[2.5]"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-white">
+                        Stable<span class="text-red-500">.</span>
+                    </span>
+                </a>
+
+                <!-- Link-uri Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#qr-live" class="text-sm font-semibold text-red-400 hover:text-red-300 transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                        <span>Comandă QR Live</span>
+                    </a>
+                    <a href="#functionalitati" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Funcționalități</a>
+                    <a href="#simulare" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Interfață POS</a>
+                    <a href="#preturi" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Prețuri</a>
+                    <a href="#contact" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Buton CTA Desktop & Mobile Menu Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/25 hover:shadow-red-600/40 border border-red-400/20 transform hover:-translate-y-0.5">
+                        <span>Solicită Demo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none" aria-label="Meniu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meniu Mobil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#qr-live" class="block px-3 py-2.5 rounded-lg text-base font-medium text-red-400 hover:bg-zinc-800">Comandă QR Live</a>
+            <a href="#functionalitati" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Funcționalități</a>
+            <a href="#simulare" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Interfață POS</a>
+            <a href="#preturi" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Prețuri</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Contact (Eduard & Alexandru)</a>
+            <div class="pt-2">
+                <a href="#contact" class="w-full flex justify-center items-center gap-2 px-5 py-3 rounded-xl bg-red-600 text-white font-semibold text-base">
+                    Solicită Demo Gratuit
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. SECȚIUNE HERO ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-glow overflow-hidden">
+        <!-- Elemente decorative de fundal -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-600/15 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Badge Nou -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium mb-8 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    <span>Versiunea 4.0 Disponibilă — <strong class="text-white">Integrare e-Factura & SGR inclusă</strong></span>
+                </div>
+
+                <!-- Titlu de Impact -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-6">
+                    Control total asupra restaurantului tău, într-o singură platformă <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-red-500">stabilă și rapidă.</span>
+                </h1>
+
+                <!-- Subtitlu -->
+                <p class="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    De la preluarea comenzilor la masă și sincronizarea instantanee cu bucătăria, până la gestiunea automată a stocurilor și rezervări online. Creat pentru performanță în HoReCa.
+                </p>
+
+                <!-- Butoane CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-base transition-all shadow-xl shadow-red-600/25 hover:shadow-red-600/40 flex items-center justify-center gap-2">
+                        <span>Încearcă Gratuit 14 Zile</span>
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#simulare" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5 text-red-500"></i>
+                        <span>Vezi Demo Interactiv</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mockup Interactiv Hero (Dashboard Live Simulat) -->
+            <div class="max-w-5xl mx-auto">
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl shadow-black/70 overflow-hidden">
+                    <!-- Bara de sus a ferestrei software -->
+                    <div class="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-600"></span>
+                            <span class="w-3 h-3 rounded-full bg-zinc-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-zinc-300"></span>
+                            <span class="ml-3 text-xs font-mono text-zinc-400 hidden sm:inline">app.stable-horeca.ro — Restaurant "La Conac" (Tura de Seară)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="flex items-center gap-1.5 text-zinc-200 bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                Cloud Sincronizat
+                            </span>
+                            <button onclick="simulateNewOrder()" class="bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 px-2.5 py-1 rounded-md transition-colors cursor-pointer font-medium">
+                                + Simulează Comandă
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Conținutul Dashboard-ului Simulat -->
+                    <div class="p-4 sm:p-6 bg-zinc-900/95">
+                        <!-- Metrici rapide -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="flex items-center justify-between text-zinc-400 text-xs mb-1">
+                                    <span>Vânzări Azi</span>
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-red-500"></i>
+                                </div>
+                                <div class="text-xl sm:text-2xl font-display font-bold text-white" id="hero-sales">14.850 RON</div>
+                                <div class="text-xs text-zinc-300 mt-1">+18.4% față de ieri</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="flex items-center justify-between text-zinc-400 text-xs mb-1">
+                                    <span>Grad Ocupare</span>
+                                    <i data-lucide="users" class="w-4 h-4 text-zinc-300"></i>
+                                </div>
+                                <div class="text-xl sm:text-2xl font-display font-bold text-white" id="hero-occupancy">82% (18/22)</div>
+                                <div class="text-xs text-zinc-400 mt-1">4 mese libere pe terasă</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="flex items-center justify-between text-zinc-400 text-xs mb-1">
+                                    <span>Comenzi Active</span>
+                                    <i data-lucide="flame" class="w-4 h-4 text-red-500"></i>
+                                </div>
+                                <div class="text-xl sm:text-2xl font-display font-bold text-white" id="hero-orders">12 în lucru</div>
+                                <div class="text-xs text-red-400 mt-1">Timp mediu: 14 min</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="flex items-center justify-between text-zinc-400 text-xs mb-1">
+                                    <span>Bon Mediu</span>
+                                    <i data-lucide="receipt" class="w-4 h-4 text-zinc-300"></i>
+                                </div>
+                                <div class="text-xl sm:text-2xl font-display font-bold text-white">168 RON</div>
+                                <div class="text-xs text-zinc-300 mt-1">+12 RON vs săptămâna trecută</div>
+                            </div>
+                        </div>
+
+                        <!-- Grid Status Mese & Flux Comenzi -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Mini Hartă Mese -->
+                            <div class="lg:col-span-2 p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                                        <i data-lucide="layout-grid" class="w-4 h-4 text-red-500"></i>
+                                        Status Mese - Salon Principal (Click pentru detalii)
+                                    </h3>
+                                    <div class="flex items-center gap-3 text-xs text-zinc-300">
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-zinc-300"></span> Liberă</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> Ocupată</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-white"></span> Notă cerută</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-3" id="hero-tables-grid">
+                                    <!-- Generate din JS -->
+                                </div>
+                            </div>
+
+                            <!-- Flux Live Bucătărie -->
+                            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-3">
+                                        <i data-lucide="bell-ring" class="w-4 h-4 text-red-500"></i>
+                                        Activitate Recentă KDS
+                                    </h3>
+                                    <div class="space-y-2.5 text-xs" id="hero-activity-feed">
+                                        <div class="p-2.5 rounded-lg bg-zinc-900 border-l-2 border-zinc-200 flex justify-between items-center">
+                                            <div>
+                                                <span class="font-semibold text-white">Masa 04</span> • 2x Ribeye Steak
+                                                <div class="text-zinc-400 text-[11px]">Gata de servire • Acum 1 min</div>
+                                            </div>
+                                            <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-medium">Gata</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-zinc-900 border-l-2 border-red-500 flex justify-between items-center">
+                                            <div>
+                                                <span class="font-semibold text-white">Masa 07</span> • 3x Paste Trufe
+                                                <div class="text-zinc-400 text-[11px]">În preparare • 08:45 min</div>
+                                            </div>
+                                            <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 font-medium">Gătit</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-zinc-900 border-l-2 border-white flex justify-between items-center">
+                                            <div>
+                                                <span class="font-semibold text-white">Masa 02</span> • Solicită nota (420 RON)
+                                                <div class="text-zinc-400 text-[11px]">Ospătar: Andrei M.</div>
+                                            </div>
+                                            <span class="px-2 py-0.5 rounded bg-white/15 text-white font-medium">Plată</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-zinc-800 text-[11px] text-zinc-400 flex justify-between">
+                                    <span>Bucătărie: Activă (4 bucătari)</span>
+                                    <span class="text-zinc-200 font-medium">0 întârzieri</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2.5 SECȚIUNE DEDICATĂ: COMANDĂ & PLATĂ PRIN COD QR (SPLIT-SCREEN LIVE) ==================== -->
+    <section id="qr-live" class="py-20 lg:py-28 bg-zinc-950 border-t border-zinc-800/80 relative overflow-hidden">
+        <!-- Glow ambiental roșu & argintiu -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-red-600/12 blur-[140px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Secțiune -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/15 border border-red-500/35 text-red-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                    <span>Conexiune Directă Masă ↔ Calculator</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+                    Scanezi codul de pe masă și <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-red-500">masa se deschide instant în calculator</span>
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg">
+                    Fără așteptare pentru meniu sau ospătar. Fiecare masă are un cod QR unic: în secunda în care clientul îl scanează și trimite comanda, <strong class="text-white">Masa 04 se aprinde automat pe monitorul POS</strong> și trimite bonul în bucătărie.
+                </p>
+            </div>
+
+            <!-- Pașii Fluxului (3 Pași Rapizi) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-14">
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <div class="w-9 h-9 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-display font-bold flex items-center justify-center shrink-0">1</div>
+                    <div class="text-xs sm:text-sm">
+                        <strong class="text-white block">Clientul scanează QR-ul</strong>
+                        <span class="text-zinc-400">De pe suportul de pe Masa 04</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <div class="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-200 border border-zinc-700 font-display font-bold flex items-center justify-center shrink-0">2</div>
+                    <div class="text-xs sm:text-sm">
+                        <strong class="text-white block">Alege & Trimite Comanda</strong>
+                        <span class="text-zinc-400">Fără aplicații de instalat</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <div class="w-9 h-9 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-display font-bold flex items-center justify-center shrink-0">3</div>
+                    <div class="text-xs sm:text-sm">
+                        <strong class="text-white block">Apare pe Calculator (POS)</strong>
+                        <span class="text-zinc-400">Sincronizare live în &lt; 0.3s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR SPLIT-SCREEN: TELEFON CLIENT VS. CALCULATOR POS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- STÂNGA: TELEFONUL CLIENTULUI LA MASA 04 (4 coloane) -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="w-full max-w-[340px] rounded-[2.5rem] bg-zinc-900 p-3 border-4 border-zinc-700 shadow-2xl shadow-black relative">
+                        <!-- Notch telefon -->
+                        <div class="w-28 h-5 bg-zinc-950 rounded-b-2xl mx-auto mb-2 flex items-center justify-center">
+                            <span class="w-10 h-1 rounded-full bg-zinc-700"></span>
+                        </div>
+
+                        <!-- Ecran Telefon -->
+                        <div class="rounded-[1.9rem] bg-zinc-950 border border-zinc-800 overflow-hidden min-h-[480px] flex flex-col justify-between p-4">
+                            
+                            <!-- ECRAN 1: COD QR DE SCANAT (Afișat inițial) -->
+                            <div id="qr-phone-scan-view" class="flex-1 flex flex-col items-center justify-between text-center py-2">
+                                <div class="w-full flex items-center justify-between text-[11px] text-zinc-400 px-1">
+                                    <span>Camera Telefon</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-red-600/15 text-red-400 border border-red-500/30 font-semibold">Masa 04 • Terasă</span>
+                                </div>
+
+                                <div class="my-3">
+                                    <p class="text-xs text-zinc-300 font-medium mb-3">Îndreaptă camera spre codul de pe masă:</p>
+                                    <!-- Chenar Cod QR Realist SVG -->
+                                    <div onclick="scanQrCodeSimulation()" class="group relative w-44 h-44 mx-auto p-3 rounded-2xl bg-white shadow-xl shadow-red-600/15 cursor-pointer transition-transform hover:scale-105">
+                                        <!-- Colțuri scanner -->
+                                        <span class="absolute -top-1.5 -left-1.5 w-5 h-5 border-t-4 border-l-4 border-red-500 rounded-tl-lg"></span>
+                                        <span class="absolute -top-1.5 -right-1.5 w-5 h-5 border-t-4 border-r-4 border-red-500 rounded-tr-lg"></span>
+                                        <span class="absolute -bottom-1.5 -left-1.5 w-5 h-5 border-b-4 border-l-4 border-red-500 rounded-bl-lg"></span>
+                                        <span class="absolute -bottom-1.5 -right-1.5 w-5 h-5 border-b-4 border-r-4 border-red-500 rounded-br-lg"></span>
+                                        
+                                        <!-- Cod QR SVG crisp -->
+                                        <svg viewBox="0 0 100 100" class="w-full h-full text-zinc-950 fill-current">
+                                            <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="17" y="17" width="11" height="11" rx="1"/>
+                                            <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="72" y="17" width="11" height="11" rx="1"/>
+                                            <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="17" y="72" width="11" height="11" rx="1"/>
+                                            <!-- Pattern date QR -->
+                                            <rect x="44" y="12" width="6" height="6"/><rect x="52" y="20" width="6" height="12"/>
+                                            <rect x="42" y="34" width="14" height="6"/><rect x="12" y="44" width="12" height="6"/>
+                                            <rect x="30" y="48" width="8" height="8"/><rect x="46" y="46" width="10" height="10" class="text-red-600"/>
+                                            <rect x="64" y="44" width="8" height="14"/><rect x="78" y="46" width="12" height="6"/>
+                                            <rect x="44" y="64" width="6" height="14"/><rect x="56" y="68" width="12" height="6"/>
+                                            <rect x="74" y="64" width="14" height="8"/><rect x="64" y="80" width="8" height="10"/>
+                                            <rect x="78" y="78" width="12" height="12"/>
+                                        </svg>
+
+                                        <!-- Linie laser scanare animată -->
+                                        <div class="absolute left-2 right-2 top-1/2 h-0.5 bg-red-600 shadow-[0_0_10px_#ef4444] animate-pulse"></div>
+                                    </div>
+                                    <span class="block text-[11px] font-mono text-zinc-300 mt-2.5">stable.ro/m/masa-04</span>
+                                </div>
+
+                                <button onclick="scanQrCodeSimulation()" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="scan-line" class="w-4 h-4"></i>
+                                    <span>Scanează Codul QR</span>
+                                </button>
+                            </div>
+
+                            <!-- ECRAN 2: MENIUL DIGITAL AL MESEI 04 (După scanare) -->
+                            <div id="qr-phone-menu-view" class="hidden flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-800">
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-wider text-red-400 font-bold">Conectat Live</span>
+                                            <h4 class="font-display font-bold text-white text-sm">Meniu • Masa 04</h4>
+                                        </div>
+                                        <button onclick="resetQrSimulation()" class="text-[11px] text-zinc-400 hover:text-white underline">Resetează</button>
+                                    </div>
+
+                                    <p class="text-[11px] text-zinc-400 mb-2.5">Selectează preparatele dorite:</p>
+
+                                    <!-- Lista produse interactive -->
+                                    <div class="space-y-2" id="qr-menu-items">
+                                        <!-- Burger Trufe -->
+                                        <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+                                            <div>
+                                                <div class="text-xs font-bold text-white">Burger Trufe & Cheddar</div>
+                                                <div class="text-[11px] text-zinc-300 font-semibold">58 RON</div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="updateQrCart('burger', -1)" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">-</button>
+                                                <span id="qr-qty-burger" class="text-xs font-bold text-white w-4 text-center">1</span>
+                                                <button onclick="updateQrCart('burger', 1)" class="w-6 h-6 rounded-lg bg-red-600 text-white text-xs font-bold">+</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Limonadă Mentă -->
+                                        <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+                                            <div>
+                                                <div class="text-xs font-bold text-white">Limonadă Mentă & Ghimbir</div>
+                                                <div class="text-[11px] text-zinc-300 font-semibold">24 RON</div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="updateQrCart('limonada', -1)" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">-</button>
+                                                <span id="qr-qty-limonada" class="text-xs font-bold text-white w-4 text-center">2</span>
+                                                <button onclick="updateQrCart('limonada', 1)" class="w-6 h-6 rounded-lg bg-red-600 text-white text-xs font-bold">+</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Cheesecake -->
+                                        <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+                                            <div>
+                                                <div class="text-xs font-bold text-white">Cheesecake Fructe Pădure</div>
+                                                <div class="text-[11px] text-zinc-300 font-semibold">32 RON</div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="updateQrCart('cheesecake', -1)" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">-</button>
+                                                <span id="qr-qty-cheesecake" class="text-xs font-bold text-white w-4 text-center">0</span>
+                                                <button onclick="updateQrCart('cheesecake', 1)" class="w-6 h-6 rounded-lg bg-red-600 text-white text-xs font-bold">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Total & Buton Trimite la Calculator -->
+                                <div class="pt-3 mt-3 border-t border-zinc-800">
+                                    <div class="flex justify-between items-center text-xs mb-2.5">
+                                        <span class="text-zinc-400">Total Coș Masa 04:</span>
+                                        <span class="font-display font-extrabold text-base text-white" id="qr-phone-total">106 RON</span>
+                                    </div>
+                                    <button onclick="sendQrOrderToPos()" id="qr-send-order-btn" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                        <span>Trimite Comanda la Masă</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CENTRU: CONEXIUNE CLOUD LIVE (2 coloane) -->
+                <div class="lg:col-span-2 flex flex-col items-center justify-center py-2 text-center">
+                    <div id="qr-sync-badge" class="px-3 py-2 rounded-2xl bg-zinc-900 border border-zinc-800 transition-all duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700 text-red-400 flex items-center justify-center mx-auto mb-1.5" id="qr-sync-icon">
+                            <i data-lucide="wifi" class="w-5 h-5"></i>
+                        </div>
+                        <span class="block text-[11px] font-bold text-white" id="qr-sync-status">Așteaptă scanare</span>
+                        <span class="block text-[10px] text-zinc-400 font-mono mt-0.5">&lt; 0.3s Cloud</span>
+                    </div>
+                    <!-- Linie conexiune -->
+                    <div class="hidden lg:flex items-center w-full my-3">
+                        <div class="h-0.5 flex-1 bg-gradient-to-r from-zinc-600/50 to-red-500/60"></div>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-red-500 mx-1"></i>
+                    </div>
+                </div>
+
+                <!-- DREAPTA: CALCULATORUL OSPĂTARULUI / POS STABLE (6 coloane) -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden">
+                        <!-- Top bar Monitor Calculator -->
+                        <div class="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span>
+                                <span class="ml-2 text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                                    <i data-lucide="monitor" class="w-3.5 h-3.5 text-red-500"></i>
+                                    Calculator POS Bar / Ospătar — Salon & Terasă
+                                </span>
+                            </div>
+                            <span id="pos-qr-live-indicator" class="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-medium">
+                                Masa 04: Liberă
+                            </span>
+                        </div>
+
+                        <!-- Conținut Monitor POS -->
+                        <div class="p-5 sm:p-6">
+                            <!-- Mini-hartă 4 mese pe calculator -->
+                            <div class="grid grid-cols-4 gap-3 mb-5">
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 opacity-60">
+                                    <div class="text-xs font-bold text-zinc-400">Masa 01</div>
+                                    <div class="text-[11px] text-zinc-500 mt-1">140 RON</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 opacity-60">
+                                    <div class="text-xs font-bold text-zinc-400">Masa 02</div>
+                                    <div class="text-[11px] text-zinc-500 mt-1">Liberă</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 opacity-60">
+                                    <div class="text-xs font-bold text-zinc-400">Masa 03</div>
+                                    <div class="text-[11px] text-zinc-500 mt-1">310 RON</div>
+                                </div>
+                                <!-- MASA 04 CONECTATĂ CU QR -->
+                                <div id="pos-pc-table-04" class="p-3 rounded-xl bg-zinc-950 border-2 border-dashed border-zinc-700 transition-all duration-500 relative">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs font-extrabold text-white">Masa 04</span>
+                                        <span id="pos-pc-table-dot" class="w-2 h-2 rounded-full bg-zinc-600"></span>
+                                    </div>
+                                    <div id="pos-pc-table-label" class="text-[11px] text-zinc-400 mt-1 font-medium">În așteptare QR</div>
+                                </div>
+                            </div>
+
+                            <!-- Fereastra de detaliu deschisă automat pe calculator -->
+                            <div id="pos-pc-order-box" class="rounded-xl bg-zinc-950 border border-zinc-800 p-5 min-h-[260px] flex flex-col justify-between transition-all duration-500">
+                                <!-- Stare inițială (înainte de scanare) -->
+                                <div id="pos-pc-empty-state" class="my-auto text-center py-8">
+                                    <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 flex items-center justify-center mx-auto mb-3">
+                                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-zinc-300">Masa 04 este momentan închisă pe POS</h4>
+                                    <p class="text-xs text-zinc-500 max-w-xs mx-auto mt-1">
+                                        Apasă pe <strong class="text-red-400">„Scanează Codul QR”</strong> pe telefonul din stânga pentru a vedea cum se deschide masa instantaneu aici.
+                                    </p>
+                                </div>
+
+                                <!-- Stare activă (după scanare / comandă din telefon) -->
+                                <div id="pos-pc-active-state" class="hidden flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-800">
+                                            <div class="flex items-center gap-2">
+                                                <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase tracking-wider">Deschisă prin QR</span>
+                                                <h4 class="font-display font-bold text-white text-base">Masa 04 • Terasă</h4>
+                                            </div>
+                                            <span class="text-xs text-zinc-400 font-mono" id="pos-pc-timestamp">Acum 0 secunde</span>
+                                        </div>
+
+                                        <!-- Lista produselor sosite de pe telefonul clientului -->
+                                        <div id="pos-pc-items-container" class="space-y-2 text-xs mb-4">
+                                            <!-- Populat dinamic din JS -->
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-3 border-t border-zinc-800">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <span class="text-xs text-zinc-400">Total sincronizat de la masă:</span>
+                                            <span class="text-xl font-display font-extrabold text-white" id="pos-pc-total">0 RON</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <button onclick="showToast('Comanda QR de la Masa 04 a fost trimisă la Bucătărie & Bar!')" class="py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                                <i data-lucide="chef-hat" class="w-4 h-4"></i>
+                                                <span>Trimite Bucătărie</span>
+                                            </button>
+                                            <button onclick="resetQrSimulation()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                                <span>Resetează Demo</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. FUNCȚIONALITĂȚI CHEIE ==================== -->
+    <section id="functionalitati" class="py-20 lg:py-28 bg-zinc-900/60 border-t border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Ecosistem Complet</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Tot ce ai nevoie pentru o locație profitabilă
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg">
+                    Elimină erorile umane, reduce risipa alimentară și oferă clienților tăi o experiență memorabilă cu modulele integrate Stable.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: POS Rapid -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">POS Rapid & Intuitiv</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Interfață touch-friendly gândită pentru orele de vârf. Preluare comenzi în 3 atingeri, împărțire notă pe clienți, bacșiș pe bon și integrare directă cu casele de marcat și POS-urile bancare.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Funcționează și offline fără întreruperi</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Aplicație mobilă pentru ospătari</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Gestiune Stocuri -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Gestiune Stocuri & Rețetar</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Scădere automată din gestiune la fiecare produs vândut pe baza fișelor tehnice. Calculează automat food-cost-ul real, pierderile și generează necesarul de aprovizionare.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Scanare facturi NIR cu AI & e-Factura</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Alerte automate pentru stoc critic</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Rezervări & Hartă Mese -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Rezervări & Hartă Mese 2D</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Configurează exact planul salonului, terasei sau barului. Primește rezervări online direct din site-ul tău sau Google Maps, cu confirmare automată prin SMS.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Evidență clienți VIP și preferințe</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Optimizare automată a gradului de ocupare</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Kitchen Display System (KDS) -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Monitor Bucătărie (KDS)</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Înlocuiește bonurile de hârtie pierdute cu ecrane tactile în bucătărie și bar. Sincronizează timpii de preparare astfel încât toate felurile unei mese să iasă simultan.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Notificare instantă pe telefonul ospătarului</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Alergeni și mențiuni speciale evidențiate</li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Rapoarte & Analiză -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Rapoarte & Analiză în Timp Real</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Urmărește încasările, marja de profit pe fiecare preparat și performanța ospătarilor de oriunde te-ai afla, direct de pe telefonul mobil în cloud.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Export contabilitate în format Saga / WinMentor</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Analiză Menu Engineering (Star vs Dog)</li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: Integrări Delivery & QR -->
+                <div class="group p-7 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Meniu QR & Integrare Delivery</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        Primește comenzile din Glovo, Wolt și Bolt Food direct în POS fără tablete suplimentare. Oferă clienților posibilitatea de a comanda și plăti prin cod QR la masă.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Actualizare prețuri și stocuri pe toate platformele</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Plată rapidă Apple Pay / Google Pay la masă</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SIMULARE INTERACTIVĂ (TAB-URI) ==================== -->
+    <section id="simulare" class="py-20 lg:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Experiență Practică</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Testează interfața Stable chiar acum
+                </h2>
+                <p class="text-zinc-400 text-base">
+                    Explorează modulele principale ale aplicației. Schimbă tab-urile și interacționează cu elementele pentru a vedea cât de simplu este de utilizat.
+                </p>
+            </div>
+
+            <!-- Butoane Tab-uri -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="switchDemoTab('tables')" id="tab-btn-tables" class="demo-tab-btn active flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-red-600 text-white shadow-lg shadow-red-600/25">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Harta Meselor & POS</span>
+                </button>
+                <button onclick="switchDemoTab('kitchen')" id="tab-btn-kitchen" class="demo-tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">
+                    <i data-lucide="flame" class="w-4 h-4"></i>
+                    <span>Comenzi Bucătărie (KDS)</span>
+                </button>
+                <button onclick="switchDemoTab('reports')" id="tab-btn-reports" class="demo-tab-btn flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">
+                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                    <span>Rapoarte Vânzări & Stoc</span>
+                </button>
+            </div>
+
+            <!-- Container Simulator -->
+            <div class="rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden min-h-[500px]">
+                
+                <!-- TAB 1: HARTA MESELOR & POS -->
+                <div id="demo-content-tables" class="demo-tab-content p-6 sm:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Zona Mese -->
+                        <div class="lg:col-span-7">
+                            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+                                <div>
+                                    <h3 class="text-lg font-display font-bold text-white">Plan Salon & Terasă</h3>
+                                    <p class="text-xs text-zinc-400">Selectează o masă pentru a vedea nota de plată sau a adăuga produse</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="px-3 py-1 rounded-lg bg-zinc-800 text-xs font-medium text-red-400 border border-red-500/30">Salon (8)</span>
+                                    <span class="px-3 py-1 rounded-lg bg-zinc-950 text-xs font-medium text-zinc-400">Terasă (6)</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="interactive-floorplan">
+                                <!-- Populat din JS -->
+                            </div>
+                        </div>
+
+                        <!-- Zona Bon / POS Lateral -->
+                        <div class="lg:col-span-5 bg-zinc-950 rounded-xl border border-zinc-800 p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                                    <div>
+                                        <span class="text-xs text-red-400 font-semibold uppercase" id="pos-table-status">Masă Selectată</span>
+                                        <h4 class="text-xl font-display font-bold text-white" id="pos-table-title">Masa 02 - Salon</h4>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs text-zinc-300" id="pos-waiter">Ospătar: Elena D.</span>
+                                </div>
+
+                                <!-- Lista produse pe masă -->
+                                <div class="my-4 space-y-3 max-h-[220px] overflow-y-auto pr-1" id="pos-items-list">
+                                    <!-- Populat din JS -->
+                                </div>
+
+                                <!-- Adăugare rapidă produs demo -->
+                                <div class="pt-3 border-t border-zinc-800/80">
+                                    <p class="text-xs text-zinc-400 mb-2">Adaugă rapid pe bon:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="addDemoItem('Limonadă Mentă', 22)" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 transition-colors">
+                                            + Limonadă (22 RON)
+                                        </button>
+                                        <button onclick="addDemoItem('Lava Cake', 34)" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 transition-colors">
+                                            + Lava Cake (34 RON)
+                                        </button>
+                                        <button onclick="addDemoItem('Espresso Dublu', 16)" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 transition-colors">
+                                            + Espresso (16 RON)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total și Buton Încasare -->
+                            <div class="mt-6 pt-4 border-t border-zinc-800">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-zinc-400 text-sm">Total de plată (TVA inclus):</span>
+                                    <span class="text-2xl font-display font-bold text-white" id="pos-total-amount">245 RON</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="showToast('Comanda a fost trimisă la bucătărie!')" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                        <i data-lucide="send" class="w-3.5 h-3.5 text-red-400"></i> Trimite Secții
+                                    </button>
+                                    <button onclick="settleCurrentTable()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> Emite Bon Fiscal
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: COMENZI BUCĂTĂRIE (KDS) -->
+                <div id="demo-content-kitchen" class="demo-tab-content hidden p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+                        <div>
+                            <h3 class="text-lg font-display font-bold text-white">Ecran Bucătărie Caldă (KDS Live)</h3>
+                            <p class="text-xs text-zinc-400">Apasă pe "Finalizează Comanda" pentru a notifica ospătarul în timp real</p>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-red-600/15 text-red-400 border border-red-500/30 font-medium">3 Comenzi Active</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300">Timp Mediu Preparare: 11m 30s</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="kds-tickets-grid">
+                        <!-- Ticket 1 -->
+                        <div class="rounded-xl bg-zinc-950 border-2 border-red-500/60 p-5 flex flex-col justify-between" id="kds-ticket-1">
+                            <div>
+                                <div class="flex justify-between items-center pb-3 mb-3 border-b border-zinc-800">
+                                    <div>
+                                        <span class="font-display font-bold text-white text-lg">Masa 05</span>
+                                        <span class="block text-xs text-zinc-400">Ospătar: Andrei • #1042</span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-red-600/20 text-red-400 font-mono text-xs font-bold">12:40</span>
+                                </div>
+                                <ul class="space-y-3 text-sm mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">2x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Mușchi de vită Black Angus</span>
+                                            <span class="block text-xs text-red-400">• Medium-Rare, fără sos piper</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">2x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Sparanghel la grătar</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button onclick="completeKdsTicket('kds-ticket-1', 'Masa 05')" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Finalizează Comanda
+                            </button>
+                        </div>
+
+                        <!-- Ticket 2 -->
+                        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-5 flex flex-col justify-between" id="kds-ticket-2">
+                            <div>
+                                <div class="flex justify-between items-center pb-3 mb-3 border-b border-zinc-800">
+                                    <div>
+                                        <span class="font-display font-bold text-white text-lg">Masa 08</span>
+                                        <span class="block text-xs text-zinc-400">Ospătar: Elena • #1043</span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200 font-mono text-xs font-bold">04:15</span>
+                                </div>
+                                <ul class="space-y-3 text-sm mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">1x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Risotto cu fructe de mare</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">1x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Biban de mare în crustă de sare</span>
+                                            <span class="block text-xs text-zinc-300">• Alergie: nuci/alune</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button onclick="completeKdsTicket('kds-ticket-2', 'Masa 08')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-red-600 text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Finalizează Comanda
+                            </button>
+                        </div>
+
+                        <!-- Ticket 3 (Delivery) -->
+                        <div class="rounded-xl bg-zinc-950 border border-zinc-700 p-5 flex flex-col justify-between" id="kds-ticket-3">
+                            <div>
+                                <div class="flex justify-between items-center pb-3 mb-3 border-b border-zinc-800">
+                                    <div>
+                                        <span class="font-display font-bold text-zinc-200 text-lg flex items-center gap-1.5">
+                                            <i data-lucide="bike" class="w-4 h-4 text-red-500"></i> Glovo #889
+                                        </span>
+                                        <span class="block text-xs text-zinc-400">Curier sosește în 6 min</span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 font-mono text-xs font-bold">07:50</span>
+                                </div>
+                                <ul class="space-y-3 text-sm mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">3x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Burger Classic Stable</span>
+                                            <span class="block text-xs text-zinc-400">• Cartofi wedges incluși</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="font-bold text-red-400">2x</span>
+                                        <div>
+                                            <span class="text-white font-medium">Sos Cheddar & Jalapeno</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button onclick="completeKdsTicket('kds-ticket-3', 'Glovo #889')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-red-600 text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Predă Curierului
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: RAPOARTE VÂNZĂRI & STOC -->
+                <div id="demo-content-reports" class="demo-tab-content hidden p-6 sm:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Grafic Vânzări Săptămânale (CSS Bars) -->
+                        <div class="lg:col-span-7 bg-zinc-950 rounded-xl border border-zinc-800 p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h4 class="font-display font-bold text-white text-lg">Evoluție Încasări (Ultimele 7 Zile)</h4>
+                                    <p class="text-xs text-zinc-400">Total săptămână: 94.320 RON (+14.2%)</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-semibold">Food Cost Mediu: 27.4%</span>
+                            </div>
+
+                            <!-- Bare Grafic -->
+                            <div class="h-56 flex items-end justify-between gap-3 pt-6 px-2 border-b border-zinc-800">
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">9.4k</span>
+                                    <div class="w-full bg-zinc-800 group-hover:bg-zinc-400 rounded-t-lg transition-all h-24"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">10.2k</span>
+                                    <div class="w-full bg-zinc-800 group-hover:bg-zinc-400 rounded-t-lg transition-all h-28"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">11.8k</span>
+                                    <div class="w-full bg-zinc-800 group-hover:bg-zinc-400 rounded-t-lg transition-all h-32"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">13.5k</span>
+                                    <div class="w-full bg-zinc-800 group-hover:bg-zinc-400 rounded-t-lg transition-all h-36"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-red-400 font-bold">18.2k</span>
+                                    <div class="w-full bg-red-600 rounded-t-lg transition-all h-44 shadow-lg shadow-red-600/25"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-red-400 font-bold">19.4k</span>
+                                    <div class="w-full bg-red-600 rounded-t-lg transition-all h-48 shadow-lg shadow-red-600/25"></div>
+                                </div>
+                                <div class="w-full flex flex-col items-center gap-2 group">
+                                    <span class="text-[11px] text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">11.8k</span>
+                                    <div class="w-full bg-zinc-800 group-hover:bg-zinc-400 rounded-t-lg transition-all h-32"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-xs text-zinc-400 pt-3 px-2">
+                                <span>Lun</span><span>Mar</span><span>Mie</span><span>Joi</span><span class="text-red-400 font-bold">Vin</span><span class="text-red-400 font-bold">Sâm</span><span>Dum</span>
+                            </div>
+                        </div>
+
+                        <!-- Top Preparate & Alerte Stoc -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="bg-zinc-950 rounded-xl border border-zinc-800 p-5">
+                                <h4 class="font-display font-bold text-white text-sm mb-4 flex items-center gap-2">
+                                    <i data-lucide="award" class="w-4 h-4 text-red-500"></i> Top Preparate Profitabile
+                                </h4>
+                                <div class="space-y-3 text-xs">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-zinc-200 font-medium">Ribeye Steak Maturat</span>
+                                            <span class="text-zinc-300 font-semibold">Marjă 68% • 142 porții</span>
+                                        </div>
+                                        <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-zinc-300 h-full w-[85%]"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-zinc-200 font-medium">Paste Tagliatelle cu Trufe</span>
+                                            <span class="text-zinc-300 font-semibold">Marjă 74% • 118 porții</span>
+                                        </div>
+                                        <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-zinc-400 h-full w-[72%]"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-zinc-200 font-medium">Limonadă Artizanală</span>
+                                            <span class="text-red-400 font-semibold">Marjă 82% • 310 porții</span>
+                                        </div>
+                                        <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-red-600 h-full w-[94%]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-zinc-950 rounded-xl border border-red-500/35 p-5">
+                                <h4 class="font-display font-bold text-white text-sm mb-3 flex items-center gap-2">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 text-red-500"></i> Alerte Automate Stoc Minim
+                                </h4>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-red-600/15 text-red-200">
+                                        <span>Mușchi de vită Black Angus</span>
+                                        <span class="font-mono font-bold">Mai sunt 2.4 kg</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">
+                                        <span>Prosecco Valdobbiadene</span>
+                                        <span class="font-mono font-bold">Mai sunt 5 sticle</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECȚIUNE BENEFICII & STATISTICI ==================== -->
+    <section id="beneficii" class="py-20 bg-zinc-900/60 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">De ce aleg managerii Stable</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-6">
+                        Construit pentru viteză în bucătărie și liniște în contabilitate
+                    </h2>
+                    <p class="text-zinc-400 text-base mb-8 leading-relaxed">
+                        Am colaborat cu peste 450 de proprietari de restaurante, bistrouri și cafenele din România pentru a elimina blocajele zilnice din operarea unei locații HoReCa.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-lg">Rotație a meselor cu 25% mai rapidă</h4>
+                                <p class="text-sm text-zinc-400 mt-1">Comenzile ajung instant la bar și bucătărie, iar plata la masă durează sub 15 secunde.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 shrink-0">
+                                <i data-lucide="trending-down" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-lg">Reducere cu până la 18% a pierderilor din stoc</h4>
+                                <p class="text-sm text-zinc-400 mt-1">Știi exact fiecare gramaj consumat și primești alerte înainte ca ingredientele cheie să expire sau să se epuizeze.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 shrink-0">
+                                <i data-lucide="headphones" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-lg">Suport tehnic 24/7 în limba română</h4>
+                                <p class="text-sm text-zinc-400 mt-1">Echipa noastră din România te ajută inclusiv vineri sau sâmbătă seara, când restaurantul tău este plin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carduri Cifre + Testimonial -->
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 text-center">
+                            <div class="text-3xl sm:text-4xl font-display font-extrabold text-red-500 mb-1">99.99%</div>
+                            <div class="text-xs sm:text-sm text-zinc-400">Uptime garantat în Cloud</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 text-center">
+                            <div class="text-3xl sm:text-4xl font-display font-extrabold text-white mb-1">+450</div>
+                            <div class="text-xs sm:text-sm text-zinc-400">Locații HoReCa active</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 text-center">
+                            <div class="text-3xl sm:text-4xl font-display font-extrabold text-zinc-200 mb-1">&lt; 30 min</div>
+                            <div class="text-xs sm:text-sm text-zinc-400">Training pentru ospătari noi</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 text-center">
+                            <div class="text-3xl sm:text-4xl font-display font-extrabold text-red-500 mb-1">100%</div>
+                            <div class="text-xs sm:text-sm text-zinc-400">Conformitate ANAF & e-Factura</div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 relative">
+                        <i data-lucide="quote" class="w-8 h-8 text-red-500/30 absolute top-6 right-6"></i>
+                        <p class="text-zinc-300 text-sm sm:text-base italic leading-relaxed mb-6">
+                            „Am trecut la Stable acum 8 luni după ce vechiul soft se bloca în fiecare weekend. Diferența este uriașă: ospătarii preiau comenzile de două ori mai repede, iar eu văd de acasă exact ce marjă de profit am avut în fiecare seară.”
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center font-display font-bold text-red-400">
+                                MC
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white">Mihai Constantinescu</div>
+                                <div class="text-xs text-zinc-400">Fondator, Bistro Central & Terasa Nord (București)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECȚIUNE PREȚURI ==================== -->
+    <section id="preturi" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Pachete Transparente</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Alege planul potrivit dimensiunii locației tale
+                </h2>
+                <p class="text-zinc-400 text-base mb-8">
+                    Fără costuri ascunse. Toate abonamentele includ actualizări gratuite, migrarea meniului și suport tehnic dedicat.
+                </p>
+
+                <!-- Comutator Lunar / Anual -->
+                <div class="inline-flex items-center p-1.5 rounded-xl bg-zinc-900 border border-zinc-800">
+                    <button id="billing-monthly" onclick="setBillingCycle('monthly')" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all bg-red-600 text-white">
+                        Plată Lunară
+                    </button>
+                    <button id="billing-yearly" onclick="setBillingCycle('yearly')" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-white flex items-center gap-2">
+                        <span>Plată Anuală</span>
+                        <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-red-400 border border-zinc-700 text-xs font-bold">-20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Carduri Prețuri -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Plan Starter -->
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-xl text-white">Starter</h3>
+                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium">Cafenele & Bistro</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mb-6">Ideal pentru locații la început de drum, cafenele sau food-truck-uri.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-display font-extrabold text-white price-amount" data-monthly="249" data-yearly="199">249</span>
+                                <span class="text-zinc-400 font-medium">RON / lună</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1 billing-note">Facturat lunar, fără TVA</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> 1 Terminal POS principal</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Hartă mese (până la 15 mese)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Integrare casă de marcat & POS bancar</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Rapoarte zilnice de vânzări în Cloud</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Meniu QR digital inclus</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="selectPlanInForm('Starter')" class="w-full py-3.5 px-6 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm text-center transition-colors">
+                        Începe cu Starter
+                    </a>
+                </div>
+
+                <!-- Plan Pro (Popular) -->
+                <div class="rounded-2xl bg-zinc-900 border-2 border-red-600 p-8 flex flex-col justify-between relative shadow-2xl shadow-red-600/15 lg:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-red-600 text-white font-bold text-xs uppercase tracking-wider">
+                        Cel mai ales
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-xl text-white">Pro</h3>
+                            <span class="px-3 py-1 rounded-full bg-red-600/15 text-red-400 border border-red-500/30 text-xs font-medium">Restaurante & Terase</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mb-6">Control complet asupra gestiunii, bucătăriei și comenzilor mobile.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-display font-extrabold text-white price-amount" data-monthly="449" data-yearly="359">449</span>
+                                <span class="text-zinc-400 font-medium">RON / lună</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1 billing-note">Facturat lunar, fără TVA</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> Până la 3 Terminale POS + 5 Ospătari Mobili</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> <strong>Gestiune Stocuri, Rețetar & NIR-uri</strong></li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> <strong>Ecran Bucătărie (KDS) inclus</strong></li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> Modul Rezervări Online & SMS</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> Integrare Glovo, Wolt & Bolt Food</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 shrink-0"></i> Suport prioritar 24/7</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="selectPlanInForm('Pro')" class="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm text-center transition-all shadow-lg shadow-red-600/25">
+                        Testează Pro 14 Zile Gratuit
+                    </a>
+                </div>
+
+                <!-- Plan Enterprise -->
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-xl text-white">Enterprise</h3>
+                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium">Grupuri & Francize</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mb-6">Pentru grupuri de restaurante, hoteluri sau lanțuri cu gestiune centralizată.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl font-display font-extrabold text-white">Personalizat</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">În funcție de numărul de locații</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Terminale POS & utilizatori nelimitați</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Gestiune centralizată multi-locație & depozit</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> API deschis & integrări ERP custom</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Program de fidelizare clienți (White-label)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-zinc-300 shrink-0"></i> Account Manager dedicat & training la locație</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="selectPlanInForm('Enterprise')" class="w-full py-3.5 px-6 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm text-center transition-colors">
+                        Solicită Ofertă Personalizată
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FORMULAR SOLICITARE DEMO & CONTACT EDUARD & ALEXANDRU ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-zinc-900/70 border-t border-zinc-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto rounded-3xl bg-zinc-950 border border-zinc-800 overflow-hidden shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Coloana Stângă: Info, Avantaje Demo & Echipa Eduard + Alexandru -->
+                    <div class="lg:col-span-5 p-8 sm:p-10 bg-gradient-to-br from-zinc-900 via-zinc-950 to-red-950/25 border-b lg:border-b-0 lg:border-r border-zinc-800 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-semibold mb-4">
+                                Demo Gratuit & Contact Direct
+                            </span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+                                Discută direct cu Eduard și Alexandru
+                            </h2>
+                            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                                Programează o sesiune online de 20 de minute sau sună-ne direct pentru configurarea meniului, a codurilor QR pe mese și a sistemului POS.
+                            </p>
+
+                            <!-- Carduri Contact Dedicate: Eduard & Alexandru -->
+                            <div class="space-y-3 mb-7">
+                                <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-red-500/40 transition-colors flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-200 to-zinc-400 text-zinc-950 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                                            ED
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold text-white">Eduard</div>
+                                            <div class="text-[11px] text-zinc-400">Consultanță POS, QR & Implementare</div>
+                                        </div>
+                                    </div>
+                                    <a href="tel:0722111222" onclick="selectConsultantInForm('Eduard')" class="text-xs font-mono font-semibold text-red-400 hover:text-red-300 bg-red-600/10 px-2.5 py-1.5 rounded-lg border border-red-500/20">
+                                        0722 111 222
+                                    </a>
+                                </div>
+
+                                <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-red-500/40 transition-colors flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                                            AL
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold text-white">Alexandru</div>
+                                            <div class="text-[11px] text-zinc-400">Parteneriate, Stocuri & Oferte Demo</div>
+                                        </div>
+                                    </div>
+                                    <a href="tel:0722333444" onclick="selectConsultantInForm('Alexandru')" class="text-xs font-mono font-semibold text-zinc-200 hover:text-white bg-zinc-800 px-2.5 py-1.5 rounded-lg border border-zinc-700">
+                                        0722 333 444
+                                    </a>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-red-600/20 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span>Configurare gratuită a meniului și QR-urilor pe mese</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-red-600/20 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span>14 zile testare gratuită, fără obligații contractuale</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-zinc-800 space-y-2 text-xs text-zinc-400">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="users" class="w-4 h-4 text-red-500"></i>
+                                <span>Contact direct: <strong class="text-white">Eduard & Alexandru</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4 text-red-500"></i>
+                                <span>Email: <strong class="text-white">contact@stable-horeca.ro</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coloana Dreaptă: Formularul -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <form id="demo-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Nume și Prenume *</label>
+                                    <input type="text" id="fullName" required placeholder="Ex: Alexandru Popescu" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Telefon *</label>
+                                    <input type="tel" id="phone" required placeholder="Ex: 0722 123 456" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Email Profesional *</label>
+                                    <input type="email" id="email" required placeholder="alex@restaurantul-tau.ro" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="restaurantName" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Numele Locației *</label>
+                                    <input type="text" id="restaurantName" required placeholder="Ex: Trattoria Romana" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div>
+                                    <label for="businessType" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Tip Locație</label>
+                                    <select id="businessType" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="Restaurant A la Carte">Restaurant À la Carte</option>
+                                        <option value="Bistro / Cafenea">Bistro / Cafenea / Pub</option>
+                                        <option value="Fast-Food / Delivery">Fast-Food / Dark Kitchen</option>
+                                        <option value="Hotel / Resort">Restaurant Hotel / Evenimente</option>
+                                        <option value="Franciză / Grup">Lanț de restaurante (Multi-locație)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="planInterest" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Pachet de Interes</label>
+                                    <select id="planInterest" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="Pro">Pachet Pro (Recomandat)</option>
+                                        <option value="Starter">Pachet Starter</option>
+                                        <option value="Enterprise">Pachet Enterprise</option>
+                                        <option value="Nu sunt sigur">Nu sunt sigur încă</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="consultantContact" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Persoană Contact</label>
+                                    <select id="consultantContact" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="Eduard & Alexandru">Eduard & Alexandru</option>
+                                        <option value="Eduard">Eduard</option>
+                                        <option value="Alexandru">Alexandru</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Detalii suplimentare (Opțional)</label>
+                                <textarea id="notes" rows="2" placeholder="Spune-ne câte mese ai sau dacă vrei conexiune QR directă pe mese..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-red-500 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-base transition-all shadow-lg shadow-red-600/25 hover:shadow-red-600/40 flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Solicită Demo Gratuit Acum</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <p class="text-[11px] text-zinc-500 text-center">
+                                Prin trimiterea formularului ești de acord cu Politica de Confidențialitate. Datele tale sunt în siguranță.
+                            </p>
+                        </form>
+
+                        <!-- Mesaj de confirmare (Ascuns inițial) -->
+                        <div id="form-success-message" class="hidden py-10 text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">Solicitarea ta a fost înregistrată!</h3>
+                            <p class="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed" id="success-details">
+                                Mulțumim! Eduard și Alexandru te vor contacta telefonic în cel mai scurt timp pentru a stabili detaliile sesiunii Demo.
+                            </p>
+                            <div class="pt-4">
+                                <button onclick="resetDemoForm()" class="px-6 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition-colors">
+                                    Trimite o altă solicitare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER PROFESIONAL ==================== -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-zinc-900">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-200 to-red-600 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-5 h-5 text-zinc-950 stroke-[2.5]"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Stable<span class="text-red-500">.</span>
+                        </span>
+                    </a>
+                    <p class="text-zinc-400 text-sm max-w-sm leading-relaxed mb-4">
+                        Soluția software completă pentru industria HoReCa din România. Stabilitate, viteză și control financiar în timp real pentru orice tip de restaurant.
+                    </p>
+                    <p class="text-xs text-zinc-300 mb-6">
+                        Contact direct: <strong class="text-white">Eduard</strong> & <strong class="text-red-400">Alexandru</strong>
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-red-400 transition-colors" aria-label="LinkedIn">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-red-400 transition-colors" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-red-400 transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produs -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Produs</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#qr-live" class="hover:text-red-400 transition-colors">Comandă QR de la Masă</a></li>
+                        <li><a href="#functionalitati" class="hover:text-white transition-colors">POS Restaurant</a></li>
+                        <li><a href="#functionalitati" class="hover:text-white transition-colors">Gestiune Stocuri & NIR</a></li>
+                        <li><a href="#functionalitati" class="hover:text-white transition-colors">Monitor Bucătărie (KDS)</a></li>
+                        <li><a href="#functionalitati" class="hover:text-white transition-colors">Rezervări Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Companie -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Companie</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#beneficii" class="hover:text-white transition-colors">Despre Noi</a></li>
+                        <li><a href="#preturi" class="hover:text-white transition-colors">Prețuri & Pachete</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Eduard & Alexandru</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Cariere</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resurse & Legal -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Suport & Legal</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#simulare" class="hover:text-white transition-colors">Demo Interactiv</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Centru de Ajutor</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Termeni și Condiții</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Politica GDPR</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Status Sistem (99.99%)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; 2026 Stable Software Solutions SRL. Toate drepturile rezervate.</p>
+                <div class="flex items-center gap-6">
+                    <span>București • Cluj-Napoca • Timișoara • Iași</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container (înlocuiește alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIV ==================== -->
+    <script>
+        // Inițializare iconițe Lucide
+        lucide.createIcons();
+
+        // 1. Meniu Mobil Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Închide meniul mobil la click pe un link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Sistem de notificări Toast (fără alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderColor = type === 'success' ? 'border-red-500/50' : 'border-zinc-500/50';
+            const iconColor = type === 'success' ? 'text-red-400' : 'text-zinc-200';
+            
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border ${borderColor} text-white text-xs sm:text-sm shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="info" class="w-4 h-4 ${iconColor} shrink-0"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animație intrare
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            // Eliminare după 3.5 secunde
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 3. Date și Logică pentru Mockup-ul din Hero
+        const heroTables = [
+            { id: '01', seats: 2, status: 'free', amount: 0 },
+            { id: '02', seats: 4, status: 'bill', amount: 420 },
+            { id: '03', seats: 4, status: 'occupied', amount: 185 },
+            { id: '04', seats: 6, status: 'occupied', amount: 640 },
+            { id: '05', seats: 2, status: 'occupied', amount: 95 },
+            { id: '06', seats: 4, status: 'free', amount: 0 },
+            { id: '07', seats: 6, status: 'occupied', amount: 510 },
+            { id: '08', seats: 2, status: 'free', amount: 0 },
+        ];
+
+        let currentHeroSales = 14850;
+        let currentHeroOrders = 12;
+
+        function renderHeroTables() {
+            const grid = document.getElementById('hero-tables-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            heroTables.forEach(t => {
+                let badgeClass = 'bg-zinc-900 border-zinc-700 text-zinc-200';
+                let statusText = 'Liberă';
+                
+                if (t.status === 'occupied') {
+                    badgeClass = 'bg-red-600/15 border-red-500/40 text-red-300';
+                    statusText = `${t.amount} RON`;
+                } else if (t.status === 'bill') {
+                    badgeClass = 'bg-white/10 border-zinc-300/50 text-white';
+                    statusText = `Notă: ${t.amount} RON`;
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-xl border ${badgeClass} cursor-pointer hover:scale-[1.03] transition-transform`;
+                card.onclick = () => {
+                    showToast(`Masa ${t.id} (${t.seats} locuri) — Status: ${statusText}`);
+                };
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-display font-bold text-white text-xs">Masa ${t.id}</span>
+                        <span class="text-[10px] opacity-80">${t.seats} pers</span>
+                    </div>
+                    <div class="text-xs font-semibold truncate">${statusText}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function simulateNewOrder() {
+            const addedAmount = Math.floor(Math.random() * 140) + 65;
+            currentHeroSales += addedAmount;
+            currentHeroOrders += 1;
+
+            document.getElementById('hero-sales').textContent = currentHeroSales.toLocaleString('ro-RO') + ' RON';
+            document.getElementById('hero-orders').textContent = currentHeroOrders + ' în lucru';
+
+            const feed = document.getElementById('hero-activity-feed');
+            const newItem = document.createElement('div');
+            newItem.className = 'p-2.5 rounded-lg bg-zinc-900 border-l-2 border-red-500 flex justify-between items-center animate-pulse';
+            newItem.innerHTML = `
+                <div>
+                    <span class="font-semibold text-white">Masa 06</span> • Comandă nouă (${addedAmount} RON)
+                    <div class="text-zinc-400 text-[11px]">Trimisă la bucătărie • Chiar acum</div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 font-medium">Nou</span>
+            `;
+            feed.prepend(newItem);
+            if (feed.children.length > 3) {
+                feed.lastElementChild.remove();
+            }
+            setTimeout(() => newItem.classList.remove('animate-pulse'), 1500);
+            showToast(`Comandă nouă simulată (+${addedAmount} RON) sincronizată în POS!`);
+        }
+
+        // 4. Simulator Interactiv (Secțiunea 4 - Tab-uri & POS Live)
+        function switchDemoTab(tabName) {
+            // Ascunde toate tab-urile
+            document.querySelectorAll('.demo-tab-content').forEach(el => el.classList.add('hidden'));
+            // Resetează stilul butoanelor
+            document.querySelectorAll('.demo-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'shadow-lg', 'shadow-red-600/25');
+                btn.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+            });
+
+            // Afișează tab-ul selectat
+            document.getElementById(`demo-content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+            activeBtn.classList.add('bg-red-600', 'text-white', 'shadow-lg', 'shadow-red-600/25');
+        }
+
+        // Date pentru simulatorul POS
+        const simulatorTables = [
+            {
+                id: '01', name: 'Masa 01', waiter: 'Andrei M.', status: 'free',
+                items: []
+            },
+            {
+                id: '02', name: 'Masa 02', waiter: 'Elena D.', status: 'occupied',
+                items: [
+                    { name: 'Ribeye Steak Maturat', qty: 1, price: 135 },
+                    { name: 'Paste Tagliatelle Trufe', qty: 1, price: 68 },
+                    { name: 'Apă Plată 750ml', qty: 2, price: 21 }
+                ]
+            },
+            {
+                id: '03', name: 'Masa 03', waiter: 'Elena D.', status: 'occupied',
+                items: [
+                    { name: 'Burger Classic Stable', qty: 2, price: 54 },
+                    { name: 'Bere Artizanală IPA', qty: 2, price: 24 }
+                ]
+            },
+            {
+                id: '04', name: 'Masa 04', waiter: 'Andrei M.', status: 'free',
+                items: []
+            },
+            {
+                id: '05', name: 'Masa 05', waiter: 'Andrei M.', status: 'occupied',
+                items: [
+                    { name: 'Platou Brânzeturi Fine', qty: 1, price: 89 },
+                    { name: 'Vin Roșu Fetească Neagră (Sticlă)', qty: 1, price: 145 }
+                ]
+            },
+            {
+                id: '06', name: 'Masa 06', waiter: 'Mihai R.', status: 'free',
+                items: []
+            },
+            {
+                id: '07', name: 'Masa 07', waiter: 'Elena D.', status: 'occupied',
+                items: [
+                    { name: 'Supă Cremă de Hribi', qty: 2, price: 32 },
+                    { name: 'Somon la Grătar cu Legume', qty: 2, price: 76 }
+                ]
+            },
+            {
+                id: '08', name: 'Masa 08', waiter: 'Mihai R.', status: 'free',
+                items: []
+            }
+        ];
+
+        let selectedSimTableId = '02';
+
+        function renderSimulatorFloorplan() {
+            const container = document.getElementById('interactive-floorplan');
+            if (!container) return;
+            container.innerHTML = '';
+
+            simulatorTables.forEach(table => {
+                const isSelected = table.id === selectedSimTableId;
+                const total = table.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                
+                let cardStyle = table.status === 'occupied' 
+                    ? 'bg-zinc-800/90 border-red-500/40' 
+                    : 'bg-zinc-950 border-zinc-800 hover:border-zinc-700';
+                
+                if (isSelected) {
+                    cardStyle = 'bg-red-600/15 border-2 border-red-500 shadow-lg shadow-red-600/10';
+                }
+
+                const el = document.createElement('div');
+                el.className = `p-4 rounded-xl border ${cardStyle} cursor-pointer transition-all flex flex-col justify-between h-28`;
+                el.onclick = () => {
+                    selectedSimTableId = table.id;
+                    renderSimulatorFloorplan();
+                    renderPosPanel();
+                };
+
+                el.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-display font-bold text-white text-sm">${table.name}</span>
+                        <span class="w-2.5 h-2.5 rounded-full ${table.status === 'occupied' ? 'bg-red-500' : 'bg-zinc-300'}"></span>
+                    </div>
+                    <div>
+                        <div class="text-xs ${table.status === 'occupied' ? 'text-red-300 font-bold' : 'text-zinc-300'}">
+                            ${table.status === 'occupied' ? total + ' RON' : 'Disponibilă'}
+                        </div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">${table.waiter}</div>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function renderPosPanel() {
+            const table = simulatorTables.find(t => t.id === selectedSimTableId);
+            if (!table) return;
+
+            document.getElementById('pos-table-title').textContent = `${table.name} - Salon`;
+            document.getElementById('pos-waiter').textContent = `Ospătar: ${table.waiter}`;
+            document.getElementById('pos-table-status').textContent = table.status === 'occupied' ? 'Masă Ocupată' : 'Masă Liberă';
+
+            const list = document.getElementById('pos-items-list');
+            list.innerHTML = '';
+
+            if (table.items.length === 0) {
+                list.innerHTML = `
+                    <div class="py-8 text-center text-zinc-500 text-xs">
+                        Niciun produs pe această masă. Apasă pe butoanele de mai jos pentru a deschide comanda.
+                    </div>
+                `;
+            } else {
+                table.items.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'flex justify-between items-center text-xs py-1.5 border-b border-zinc-900';
+                    row.innerHTML = `
+                        <div class="text-zinc-200">
+                            <span class="font-bold text-red-400 mr-1.5">${item.qty}x</span>
+                            <span>${item.name}</span>
+                        </div>
+                        <span class="font-semibold text-white">${item.qty * item.price} RON</span>
+                    `;
+                    list.appendChild(row);
+                });
+            }
+
+            const total = table.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('pos-total-amount').textContent = `${total} RON`;
+        }
+
+        function addDemoItem(itemName, price) {
+            const table = simulatorTables.find(t => t.id === selectedSimTableId);
+            if (!table) return;
+
+            table.status = 'occupied';
+            const existing = table.items.find(i => i.name === itemName);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                table.items.push({ name: itemName, qty: 1, price: price });
+            }
+
+            renderSimulatorFloorplan();
+            renderPosPanel();
+            showToast(`Adăugat "${itemName}" pe ${table.name}`);
+        }
+
+        function settleCurrentTable() {
+            const table = simulatorTables.find(t => t.id === selectedSimTableId);
+            if (!table || table.items.length === 0) {
+                showToast('Masa este deja liberă!', 'warning');
+                return;
+            }
+
+            const total = table.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            table.items = [];
+            table.status = 'free';
+
+            renderSimulatorFloorplan();
+            renderPosPanel();
+            showToast(`Bon fiscal emis (${total} RON)! ${table.name} este acum liberă.`);
+        }
+
+        function completeKdsTicket(ticketId, label) {
+            const ticket = document.getElementById(ticketId);
+            if (ticket) {
+                ticket.style.opacity = '0.4';
+                ticket.style.pointerEvents = 'none';
+                const btn = ticket.querySelector('button');
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Finalizat & Notificat';
+                btn.className = 'w-full py-3 rounded-xl bg-zinc-800 text-zinc-200 font-bold text-xs flex items-center justify-center gap-2';
+                lucide.createIcons();
+                showToast(`Comanda pentru ${label} a fost marcată GATA! Ospătarul a primit notificare.`);
+            }
+        }
+
+        // 5. Comutator Prețuri Lunar / Anual
+        function setBillingCycle(cycle) {
+            const monthlyBtn = document.getElementById('billing-monthly');
+            const yearlyBtn = document.getElementById('billing-yearly');
+            const priceElements = document.querySelectorAll('.price-amount');
+            const notes = document.querySelectorAll('.billing-note');
+
+            if (cycle === 'yearly') {
+                yearlyBtn.classList.add('bg-red-600', 'text-white');
+                yearlyBtn.classList.remove('text-zinc-400');
+                monthlyBtn.classList.remove('bg-red-600', 'text-white');
+                monthlyBtn.classList.add('text-zinc-400');
+
+                priceElements.forEach(el => {
+                    el.textContent = el.getAttribute('data-yearly');
+                });
+                notes.forEach(note => {
+                    note.textContent = 'Facturat anual (economisești 20%), fără TVA';
+                });
+            } else {
+                monthlyBtn.classList.add('bg-red-600', 'text-white');
+                monthlyBtn.classList.remove('text-zinc-400');
+                yearlyBtn.classList.remove('bg-red-600', 'text-white');
+                yearlyBtn.classList.add('text-zinc-400');
+
+                priceElements.forEach(el => {
+                    el.textContent = el.getAttribute('data-monthly');
+                });
+                notes.forEach(note => {
+                    note.textContent = 'Facturat lunar, fără TVA';
+                });
+            }
+        }
+
+        // Preselectare pachet în formular
+        function selectPlanInForm(planName) {
+            const select = document.getElementById('planInterest');
+            if (select) {
+                select.value = planName;
+            }
+        }
+
+        // Preselectare consultant (Eduard / Alexandru) în formular
+        function selectConsultantInForm(consultantName) {
+            const select = document.getElementById('consultantContact');
+            if (select) {
+                select.value = consultantName;
+            }
+        }
+
+        // 6. Gestionare Formular Demo
+        const demoForm = document.getElementById('demo-form');
+        const successMsg = document.getElementById('form-success-message');
+
+        demoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value.trim();
+            const restaurant = document.getElementById('restaurantName').value.trim();
+            const plan = document.getElementById('planInterest').value;
+            const consultant = document.getElementById('consultantContact').value;
+
+            document.getElementById('success-details').innerHTML = `
+                Mulțumim, <strong class="text-white">${name}</strong>! Solicitarea pentru <strong class="text-red-400">${restaurant}</strong> (Pachet ${plan}) a fost alocată către <strong class="text-white">${consultant}</strong> și te vor contacta în cel mai scurt timp.
+            `;
+
+            demoForm.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            showToast(`Solicitare Demo trimisă către ${consultant}!`);
+        });
+
+        function resetDemoForm() {
+            demoForm.reset();
+            successMsg.classList.add('hidden');
+            demoForm.classList.remove('hidden');
+        }
+
+        // 7. Logica Simulatorului QR Split-Screen (Telefon Client -> Calculator POS)
+        const qrProductsData = {
+            burger: { name: 'Burger Trufe & Cheddar', price: 58, qty: 1 },
+            limonada: { name: 'Limonadă Mentă & Ghimbir', price: 24, qty: 2 },
+            cheesecake: { name: 'Cheesecake Fructe Pădure', price: 32, qty: 0 }
+        };
+
+        let isQrConnected = false;
+
+        function playBeepNotification() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.12);
+                gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.25);
+            } catch (e) {
+                // Ignoră dacă browserul blochează audio fără interacțiune
+            }
+        }
+
+        function scanQrCodeSimulation() {
+            isQrConnected = true;
+            playBeepNotification();
+
+            // 1. Schimbă ecranul telefonului din cameră QR în Meniul Mesei 04
+            document.getElementById('qr-phone-scan-view').classList.add('hidden');
+            document.getElementById('qr-phone-menu-view').classList.remove('hidden');
+
+            // 2. Actualizează indicatorul central de sincronizare
+            const syncBadge = document.getElementById('qr-sync-badge');
+            syncBadge.classList.remove('border-zinc-800');
+            syncBadge.classList.add('border-red-500', 'shadow-lg', 'shadow-red-600/20');
+            document.getElementById('qr-sync-status').textContent = 'Masa 04 Conectată!';
+            document.getElementById('qr-sync-status').classList.add('text-red-400');
+
+            // 3. Deschide instantaneu Masa 04 pe calculatorul POS din dreapta
+            const pcTableCard = document.getElementById('pos-pc-table-04');
+            pcTableCard.className = 'p-3 rounded-xl bg-red-600/15 border-2 border-red-500 shadow-lg shadow-red-600/20 transition-all duration-300';
+            document.getElementById('pos-pc-table-dot').className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-ping';
+            document.getElementById('pos-pc-table-label').textContent = 'Deschisă (Client QR)';
+            document.getElementById('pos-pc-table-label').className = 'text-[11px] text-red-300 mt-1 font-bold';
+
+            const liveIndicator = document.getElementById('pos-qr-live-indicator');
+            liveIndicator.textContent = 'Masa 04: ACTIVĂ (QR)';
+            liveIndicator.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 font-bold';
+
+            document.getElementById('pos-pc-empty-state').classList.add('hidden');
+            document.getElementById('pos-pc-active-state').classList.remove('hidden');
+
+            syncQrCartToPc(false);
+            showToast('Cod QR scanat! Masa 04 s-a deschis automat pe calculatorul POS.');
+        }
+
+        function updateQrCart(itemKey, delta) {
+            const item = qrProductsData[itemKey];
+            if (!item) return;
+            item.qty = Math.max(0, item.qty + delta);
+            document.getElementById(`qr-qty-${itemKey}`).textContent = item.qty;
+
+            // Recalculează totalul pe telefon
+            const total = Object.values(qrProductsData).reduce((sum, p) => sum + (p.price * p.qty), 0);
+            document.getElementById('qr-phone-total').textContent = `${total} RON`;
+
+            if (isQrConnected) {
+                syncQrCartToPc(false);
+            }
+        }
+
+        function sendQrOrderToPos() {
+            playBeepNotification();
+            syncQrCartToPc(true);
+            showToast('Comanda clientului a fost trimisă direct în calculatorul POS!');
+        }
+
+        function syncQrCartToPc(isOrdered) {
+            const container = document.getElementById('pos-pc-items-container');
+            container.innerHTML = '';
+
+            let total = 0;
+            Object.values(qrProductsData).forEach(p => {
+                if (p.qty > 0) {
+                    const lineTotal = p.qty * p.price;
+                    total += lineTotal;
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between p-2 rounded-lg bg-zinc-900 border border-zinc-800/80';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 rounded bg-red-600/20 text-red-400 font-bold">${p.qty}x</span>
+                            <span class="text-zinc-200 font-medium">${p.name}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] px-1.5 py-0.5 rounded ${isOrdered ? 'bg-red-600/20 text-red-300 border border-red-500/30' : 'bg-zinc-800 text-zinc-400'}">
+                                ${isOrdered ? 'Comandat' : 'În coș QR'}
+                            </span>
+                            <span class="font-bold text-white">${lineTotal} RON</span>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                }
+            });
+
+            if (total === 0) {
+                container.innerHTML = '<div class="text-xs text-zinc-500 italic py-2">Clientul răsfoiește meniul digital...</div>';
+            }
+
+            document.getElementById('pos-pc-total').textContent = `${total} RON`;
+            document.getElementById('pos-pc-table-label').textContent = total > 0 ? `${total} RON (${isOrdered ? 'Comandat' : 'Activ'})` : 'Client conectat';
+            document.getElementById('pos-pc-timestamp').textContent = isOrdered ? 'Comandă confirmată acum' : 'Sincronizat live';
+        }
+
+        function resetQrSimulation() {
+            isQrConnected = false;
+            qrProductsData.burger.qty = 1;
+            qrProductsData.limonada.qty = 2;
+            qrProductsData.cheesecake.qty = 0;
+
+            document.getElementById('qr-qty-burger').textContent = '1';
+            document.getElementById('qr-qty-limonada').textContent = '2';
+            document.getElementById('qr-qty-cheesecake').textContent = '0';
+            document.getElementById('qr-phone-total').textContent = '106 RON';
+
+            document.getElementById('qr-phone-menu-view').classList.add('hidden');
+            document.getElementById('qr-phone-scan-view').classList.remove('hidden');
+
+            const syncBadge = document.getElementById('qr-sync-badge');
+            syncBadge.classList.remove('border-red-500', 'shadow-lg', 'shadow-red-600/20');
+            syncBadge.classList.add('border-zinc-800');
+            document.getElementById('qr-sync-status').textContent = 'Așteaptă scanare';
+            document.getElementById('qr-sync-status').classList.remove('text-red-400');
+
+            const pcTableCard = document.getElementById('pos-pc-table-04');
+            pcTableCard.className = 'p-3 rounded-xl bg-zinc-950 border-2 border-dashed border-zinc-700 transition-all duration-500 relative';
+            document.getElementById('pos-pc-table-dot').className = 'w-2 h-2 rounded-full bg-zinc-600';
+            document.getElementById('pos-pc-table-label').textContent = 'În așteptare QR';
+            document.getElementById('pos-pc-table-label').className = 'text-[11px] text-zinc-400 mt-1 font-medium';
+
+            const liveIndicator = document.getElementById('pos-qr-live-indicator');
+            liveIndicator.textContent = 'Masa 04: Liberă';
+            liveIndicator.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-medium';
+
+            document.getElementById('pos-pc-active-state').classList.add('hidden');
+            document.getElementById('pos-pc-empty-state').classList.remove('hidden');
+        }
+
+        // Inițializare la încărcarea paginii
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeroTables();
+            renderSimulatorFloorplan();
+            renderPosPanel();
+        });
+    </script>
+</body>
+</html>
